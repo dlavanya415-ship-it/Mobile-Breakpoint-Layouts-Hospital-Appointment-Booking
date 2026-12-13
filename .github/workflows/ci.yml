@@ -1,0 +1,42 @@
+name: Clinical Booking CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Security, Tests, Lint & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run security pre-flight check
+        run: npm run security:check
+
+      - name: Run automated test suite
+        run: npm test
+
+      - name: Run TypeScript type check
+        run: npm run lint
+
+      - name: Build production bundle & verify output security
+        run: npm run build
+
+      - name: Run execution timing benchmarks
+        run: npm run benchmark

@@ -1,0 +1,6 @@
+{
+  "name": "Harborview Clinical — Hospital Appointment Booking",
+  "description": "Mobile-first hospital outpatient appointment booking with touch gesture navigation, strict input sanitization, and verified runtime security.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
